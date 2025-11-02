@@ -1,0 +1,150 @@
+/* Base Navbar Styles */
+.navbar {
+    background-color: #007bff; /* Primary Blue for Government Site Look */
+    color: white;
+    padding: 0.5rem 0;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.navbar-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Logo and Title/Brand Area */
+.navbar-brand {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    color: white;
+}
+
+.navbar-logo {
+    height: 50px; /* Adjust as needed */
+    width: auto;
+    margin-right: 10px;
+}
+
+.navbar-title h1 {
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin: 0;
+    line-height: 1.1;
+}
+
+.navbar-title p {
+    font-size: 0.8rem;
+    margin: 0;
+    opacity: 0.9;
+}
+
+/* Navigation Links (Desktop) */
+.navbar-menu {
+    display: flex;
+    align-items: center;
+    transition: all 0.3s ease-in-out;
+}
+
+.navbar-menu a {
+    color: white;
+    text-decoration: none;
+    padding: 10px 15px;
+    font-size: 1rem;
+    font-weight: 500;
+    transition: background-color 0.2s;
+    border-radius: 4px;
+}
+
+.navbar-menu a:hover {
+    background-color: rgba(255, 255, 255, 0.15);
+}
+
+/* Language Toggle Button */
+.lang-toggle {
+    background-color: #28a745; /* Green for highlight/action */
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    margin-left: 15px;
+    border-radius: 4px;
+    transition: background-color 0.2s, transform 0.1s;
+}
+
+.lang-toggle:hover {
+    background-color: #218838;
+}
+
+/* Hamburger Menu Toggle (Mobile) */
+.navbar-toggle {
+    display: none; /* Hidden on desktop */
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 10px;
+    position: relative; /* Allows spans to be positioned */
+    z-index: 1001;
+}
+
+.navbar-toggle span {
+    display: block;
+    width: 25px;
+    height: 3px;
+    background-color: white;
+    margin: 5px 0;
+    transition: all 0.3s ease-in-out;
+}
+
+/* --- Media Query for Mobile Responsiveness (Screen size < 900px) --- */
+@media (max-width: 900px) {
+    
+    /* Show Hamburger Menu */
+    .navbar-toggle {
+        display: block;
+    }
+
+    /* Hide Desktop Menu and stack items vertically */
+    .navbar-menu {
+        position: absolute;
+        top: 100%; /* Position below the navbar */
+        left: 0;
+        width: 100%;
+        flex-direction: column;
+        background-color: #007bff;
+        height: 0; /* Initially hidden */
+        overflow: hidden;
+    }
+
+    /* Active Menu State */
+    .navbar-menu.active {
+        height: auto; /* Show menu when active */
+        padding-bottom: 10px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+    }
+
+    .navbar-menu a {
+        width: 100%;
+        padding: 12px 20px;
+        border-radius: 0;
+        text-align: center;
+    }
+    
+    .navbar-menu a:not(:last-child) {
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    /* Move Language Toggle inside the menu */
+    .lang-toggle {
+        margin: 10px 0 0 0;
+        width: calc(100% - 40px);
+    }
+}

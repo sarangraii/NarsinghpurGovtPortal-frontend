@@ -1,0 +1,146 @@
+/* --- Hero Section Container --- */
+.hero {
+    /* Set a visually appealing height for the banner */
+    height: 60vh; 
+    min-height: 400px;
+    
+    /* Using a beautiful government building/administrative background from Unsplash */
+    background: url('../../public/images/narsinghpur_bg.jpg') center/cover no-repeat;
+
+    
+    /* Fallback gradient if image doesn't load */
+    background-color: #1a365d;
+    
+    /* Positioning context for the overlay and content */
+    position: relative; 
+    
+    display: flex;
+    align-items: center; /* Center content vertically */
+    justify-content: center; /* Center content horizontally */
+    text-align: center;
+    color: white;
+}
+
+/* --- Dark Overlay for Text Readability --- */
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* Dark semi-transparent overlay */
+    background-color: rgba(0, 0, 0, 0.5); 
+    z-index: 1;
+}
+
+/* --- Hero Content (Text and Buttons) --- */
+.hero-content {
+    position: relative;
+    z-index: 2; /* Ensure content is above the overlay */
+    max-width: 800px;
+    padding: 20px;
+}
+
+.hero-content h1 {
+    font-size: 3.5rem;
+    font-weight: 800;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+}
+
+.hero-content p {
+    font-size: 1.5rem;
+    margin-top: 0;
+    font-weight: 300;
+}
+
+.hero-subtitle {
+    font-size: 1.2rem !important;
+    font-weight: 500;
+    margin-bottom: 20px;
+}
+
+/* --- Hero Buttons --- */
+.hero-buttons {
+    margin-top: 30px;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+/* General Button Styles */
+.btn {
+    text-decoration: none;
+    padding: 12px 25px;
+    border-radius: 50px; /* Pill shape */
+    font-size: 1.1rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    border: 2px solid transparent; /* Base for secondary button border */
+}
+
+/* Primary Button Style */
+.btn-primary {
+    background-color: #007bff; /* Primary Blue */
+    color: white;
+    border-color: #007bff;
+}
+
+.btn-primary:hover {
+    background-color: #0056b3;
+    transform: translateY(-2px);
+}
+
+/* Secondary Button Style */
+.btn-secondary {
+    background-color: transparent;
+    color: white;
+    border-color: white;
+}
+
+.btn-secondary:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    transform: translateY(-2px);
+}
+
+/* --- Responsive Adjustments --- */
+@media (max-width: 768px) {
+    .hero {
+        height: 50vh;
+        min-height: 300px;
+    }
+    
+    .hero-content h1 {
+        font-size: 2.5rem;
+    }
+    
+    .hero-content p {
+        font-size: 1.2rem;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .btn {
+        width: 80%;
+        margin: 0 auto;
+        font-size: 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-content h1 {
+        font-size: 2rem;
+    }
+    
+    .hero-content p {
+        font-size: 1rem;
+    }
+
+    .btn {
+        width: 90%;
+        padding: 10px 20px;
+    }
+}

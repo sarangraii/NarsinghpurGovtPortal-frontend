@@ -1,0 +1,150 @@
+/* This CSS is designed to integrate seamlessly with the global styles 
+provided (using colors like #1e3a8a and #3b82f6) 
+*/
+
+/* --- CSS VARIABLES (Aligned with Global Styles) --- */
+:root {
+    --primary-color: #1e3a8a; /* Deep Blue from .page-header h1 */
+    --secondary-color: #3b82f6; /* Lighter Blue from .page-header gradient */
+    --accent-color: #f6ad55; /* Retaining a warm accent for contrast */
+    --background-color: #f5f5f5; /* Light Gray from body */
+    --card-background: #ffffff; /* White Card Background */
+    --text-color: #1e3a8a; /* Deep Blue for headings */
+    --text-body-color: #4b5563; /* Medium Gray for body text */
+    --shadow-deep: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    --border-radius: 0.75rem;
+}
+
+/* --- BASE STYLES --- */
+/* The .home-page, .container, and .section styles are managed by the global CSS. 
+We only refine the elements specific to the home page content here. */
+
+.section-title {
+    /* Overriding the generic section-title from global CSS for a bolder home page look */
+    font-size: 2.5rem; 
+    font-weight: 800;
+    color: var(--primary-color);
+    text-align: center;
+    margin-bottom: 3rem;
+    letter-spacing: -0.05em; 
+}
+
+/* --- STATS SECTION (District at a Glance) --- */
+
+.stats-section {
+    /* Subtle gradient background using the primary color scheme */
+    background: radial-gradient(circle at top left, var(--background-color) 0%, #ebf8ff 100%); 
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); 
+    gap: 2rem;
+}
+
+.stat-card {
+    background-color: var(--card-background);
+    padding: 2rem 1.5rem; 
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-deep); 
+    text-align: center;
+    transition: transform 0.4s ease, box-shadow 0.4s ease, border-color 0.4s ease;
+    /* Use the secondary blue for the accent line */
+    border-top: 6px solid var(--secondary-color); 
+}
+
+.stat-card:hover {
+    transform: translateY(-8px); 
+    box-shadow: 0 15px 25px -5px rgba(30, 58, 138, 0.2); /* Shadow with primary color tint */
+    border-top-color: var(--primary-color); 
+}
+
+.stat-icon {
+    font-size: 3rem; 
+    display: block;
+    margin-bottom: 0.75rem;
+    color: var(--accent-color); /* Use a high-contrast accent color for icons */
+}
+
+.stat-card h3 {
+    font-size: 2rem; 
+    font-weight: 900;
+    color: var(--primary-color);
+    margin: 0;
+}
+
+.stat-card p {
+    font-size: 1.05rem; 
+    color: var(--text-body-color);
+    margin-top: 0.25rem;
+    opacity: 0.9;
+    font-weight: 500;
+}
+
+/* --- NEWS CARD GRID --- */
+
+/* Note: card-grid is defined in global CSS, only responsiveness is needed here */
+@media (min-width: 1024px) {
+    .card-grid {
+        /* Desktop: 3 columns to display the 6 news items nicely */
+        grid-template-columns: repeat(3, 1fr); 
+    }
+}
+
+/* --- QUICK LINKS SECTION --- */
+
+.quick-links-section {
+    background-color: var(--primary-color);
+    color: var(--card-background);
+    padding-top: 5rem; 
+    padding-bottom: 5rem;
+    /* Using a gradient that matches the page-header style */
+    background-image: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+}
+
+.quick-links-section .section-title {
+    color: var(--card-background);
+}
+
+.quick-links-grid {
+    display: grid;
+    gap: 2rem; 
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+}
+
+.quick-link-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(255, 255, 255, 0.15); /* Semi-transparent white background */
+    color: white;
+    padding: 2rem 1.5rem; 
+    border-radius: var(--border-radius);
+    text-decoration: none;
+    transition: background-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+    text-align: center;
+    border: 2px solid rgba(255, 255, 255, 0.3); /* Thicker, slightly more visible border */
+    backdrop-filter: blur(5px); /* Stronger glass effect */
+}
+
+.quick-link-card:hover {
+    /* Hover state using the lighter secondary blue color */
+    background-color: var(--secondary-color);
+    color: var(--primary-color);
+    transform: scale(1.05); 
+    box-shadow: 0 0 20px rgba(59, 130, 246, 0.8); /* Glow effect using secondary color */
+}
+
+.quick-link-icon {
+    font-size: 2.5rem; 
+    margin-bottom: 0.75rem;
+    /* Icon shadow for a raised look against the glass background */
+    filter: drop-shadow(0 0 5px rgba(0, 0, 0, 0.3)); 
+}
+
+.quick-link-card h3 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin: 0;
+}
