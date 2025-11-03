@@ -10,6 +10,7 @@ import Dashboard from './pages/Dashboard';
 import News from './pages/News';
 import Tourism from './pages/Tourism';
 import Contact from './pages/Contact';
+import PrivacyPolicy from './pages/PrivacyPolicy';
 import './App.css';
 
 function App() {
@@ -26,6 +27,7 @@ function App() {
           <Route path="/news" element={<News />} />
           <Route path="/tourism" element={<Tourism />} />
           <Route path="/contact" element={<Contact />} />
+          <Route path="/privacy-policy" element={<PrivacyPolicy />} />
           
         </Routes>
         <Footer />
